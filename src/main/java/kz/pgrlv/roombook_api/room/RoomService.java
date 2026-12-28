@@ -38,6 +38,11 @@ public class RoomService {
     }
 
     public RoomDto updateRoom(Integer id, RoomDto updatedRoom) {
-        return null;
+        Room room = roomRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Entity with " + id + " not found!"));
+        room.setName(updatedRoom.getName());
+        room.setCapacity(updatedRoom.getCapacity());
+        room.setStatus(updatedRoom.getStatus());
+        roomRepository.save(room);
+        return roomMapper.toDto(room);
     }
 }
