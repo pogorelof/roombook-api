@@ -18,11 +18,8 @@ public class RoomService {
         return roomRepository.save(room);
     }
 
-    public List<RoomDto> getAllRooms() {
-        return roomRepository.findAll()
-                .stream()
-                .map(roomMapper::toDto)
-                .toList();
+    public List<Room> getAllRooms() {
+        return roomRepository.findAll();
     }
 
     public RoomDto getRoomById(Integer id) {
@@ -30,7 +27,7 @@ public class RoomService {
                 .stream()
                 .map(roomMapper::toDto)
                 .findFirst()
-                .orElseThrow(() -> new EntityNotFoundException("Entity with " + id + " not found!"));
+                .orElseThrow(() -> new EntityNotFoundException("Entity with " + id + " id not found!"));
     }
 
     public void deleteRoomById(Integer id) {
@@ -38,7 +35,7 @@ public class RoomService {
     }
 
     public RoomDto updateRoom(Integer id, RoomDto updatedRoom) {
-        Room room = roomRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Entity with " + id + " not found!"));
+        Room room = roomRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Entity with " + id + " id not found!"));
         room.setName(updatedRoom.getName());
         room.setCapacity(updatedRoom.getCapacity());
         room.setStatus(updatedRoom.getStatus());
