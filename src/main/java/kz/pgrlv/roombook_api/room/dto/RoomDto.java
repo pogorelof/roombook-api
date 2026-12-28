@@ -1,5 +1,6 @@
 package kz.pgrlv.roombook_api.room.dto;
 
+import kz.pgrlv.roombook_api.room.RoomStatus;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,5 +10,5 @@ public class RoomDto {
 
     private String name;
     private Integer capacity;
-    private String status;
+    private RoomStatus status;
 }

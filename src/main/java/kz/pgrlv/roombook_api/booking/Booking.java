@@ -44,10 +44,10 @@ public class Booking {
     @Column(name = "participant_count", nullable = false)
     private Integer participantCount;
 
-    @Size(max = 20)
     @NotNull
+    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
-    private String status;
+    private BookingStatus status;
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

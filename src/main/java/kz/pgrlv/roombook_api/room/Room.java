@@ -34,10 +34,10 @@ public class Room {
     @Column(name = "capacity", nullable = false)
     private Integer capacity;
 
-    @Size(max = 20)
     @NotNull
+    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
-    private String status;
+    private RoomStatus status;
 
     @NonNull
     @OneToMany(mappedBy = "room")
