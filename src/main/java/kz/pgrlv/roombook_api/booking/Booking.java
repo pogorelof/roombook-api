@@ -17,6 +17,7 @@ import java.time.OffsetDateTime;
 public class Booking {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @Size(max = 50)
@@ -47,7 +48,7 @@ public class Booking {
     @NotNull
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
-    private BookingStatus status;
+    private BookingStatus status = BookingStatus.ACTIVE;
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
