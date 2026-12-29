@@ -8,6 +8,7 @@ import lombok.Setter;
 @Setter
 public class RoomDto {
 
+    private Integer id;
     private String name;
     private Integer capacity;
     private RoomStatus status;

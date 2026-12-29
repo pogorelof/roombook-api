@@ -18,8 +18,11 @@ public class RoomService {
         return roomRepository.save(room);
     }
 
-    public List<Room> getAllRooms() {
-        return roomRepository.findAll();
+    public List<RoomDto> getAllRooms() {
+        return roomRepository.findAll()
+                .stream()
+                .map(roomMapper::toDto)
+                .toList();
     }
 
     public RoomDto getRoomById(Integer id) {

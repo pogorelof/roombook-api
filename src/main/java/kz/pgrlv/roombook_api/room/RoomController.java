@@ -19,7 +19,7 @@ public class RoomController {
     }
 
     @GetMapping
-    List<Room> allRooms(){
+    List<RoomDto> allRooms(){
         return roomService.getAllRooms();
     }
 
