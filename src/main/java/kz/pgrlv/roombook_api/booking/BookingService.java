@@ -11,9 +11,11 @@ import kz.pgrlv.roombook_api.room.RoomRepository;
 import kz.pgrlv.roombook_api.room.RoomStatus;
 import kz.pgrlv.roombook_api.room.exceptions.RoomNotFoundException;
 import lombok.AllArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -27,10 +29,10 @@ public class BookingService {
         OffsetDateTime start = bookingRequestDto.getStartsAt();
         OffsetDateTime end = bookingRequestDto.getEndsAt();
 
-        if (!end.isAfter(start)){
+        if (!end.isAfter(start)) {
             throw new InvalidBookingException("End time must be after start time");
         }
-        if (start.isBefore(OffsetDateTime.now())){
+        if (start.isBefore(OffsetDateTime.now())) {
             throw new InvalidBookingException("Start time is in the past");
         }
 
@@ -39,17 +41,17 @@ public class BookingService {
                 start,
                 end,
                 BookingStatus.ACTIVE
-        )){
+        )) {
             throw new BookingConflictException("The room is occupied at this time.");
         }
 
         Room room = roomRepository.findById(bookingRequestDto.getRoomId())
                 .orElseThrow(() -> new RoomNotFoundException("Entity with " + bookingRequestDto.getRoomId() + " id not found!"));
 
-        if (room.getStatus().equals(RoomStatus.UNAVAILABLE)){
+        if (room.getStatus().equals(RoomStatus.UNAVAILABLE)) {
             throw new BookingConflictException("Room is unavailable");
         }
-        if (room.getCapacity() < bookingRequestDto.getParticipantCount()){
+        if (room.getCapacity() < bookingRequestDto.getParticipantCount()) {
             throw new InvalidBookingException("There isn't enough space in the room");
         }
 
@@ -64,5 +66,25 @@ public class BookingService {
                                 "Booking with id=" + id + " not found"
                         )
                 );
+    }
+
+    public List<BookingResponseDto> getAllWithFilter(
+            Integer roomId, BookingStatus status, OffsetDateTime from, OffsetDateTime to
+    ) {
+        Specification<Booking> spec = Specification.unrestricted();
+
+        if (roomId != null){
+            spec = spec.and(BookingSpecification.byRoomId(roomId));
+        }
+        if (status != null){
+            spec = spec.and(BookingSpecification.byStatus(status));
+        }
+        if (from != null && to != null){
+            spec = spec.and(BookingSpecification.intersection(from, to));
+        }
+
+        return bookingRepository.findAll(spec)
+                .stream().map(bookingMapper::toDto)
+                .toList();
     }
 }
