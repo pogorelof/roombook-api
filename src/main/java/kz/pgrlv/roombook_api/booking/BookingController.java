@@ -35,4 +35,9 @@ public class BookingController {
     BookingResponseDto getBookingById(@PathVariable Integer id){
         return bookingService.getById(id);
     }
+
+    @PatchMapping("/status/toggle/{id}")
+    BookingResponseDto toggleStatus(@PathVariable Integer id){
+        return bookingService.toggleStatus(id);
+    }
 }

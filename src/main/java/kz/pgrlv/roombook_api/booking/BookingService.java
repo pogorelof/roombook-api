@@ -87,4 +87,21 @@ public class BookingService {
                 .stream().map(bookingMapper::toDto)
                 .toList();
     }
+
+    public BookingResponseDto toggleStatus(Integer id) {
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(
+                        () -> new BookingNotFoundException(
+                                "Booking with id=" + id + " not found"
+                        )
+                );
+
+        if (booking.getStatus() == BookingStatus.ACTIVE){
+            booking.setStatus(BookingStatus.CANCELLED);
+        } else{
+            booking.setStatus(BookingStatus.ACTIVE);
+        }
+
+        return bookingMapper.toDto(bookingRepository.save(booking));
+    }
 }

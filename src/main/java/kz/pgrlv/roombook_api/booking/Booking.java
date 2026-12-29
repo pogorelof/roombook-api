@@ -36,7 +36,6 @@ public class Booking {
     private OffsetDateTime startsAt;
 
     @NotNull
-    @Future
     @Column(name = "ends_at", nullable = false)
     private OffsetDateTime endsAt;
 
