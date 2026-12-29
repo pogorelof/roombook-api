@@ -1,13 +1,13 @@
 package kz.pgrlv.roombook_api.booking;
 
 import jakarta.persistence.EntityNotFoundException;
-import kz.pgrlv.roombook_api.booking.dto.BookingDto;
+import kz.pgrlv.roombook_api.booking.dto.BookingRequestDto;
+import kz.pgrlv.roombook_api.booking.dto.BookingResponseDto;
 import kz.pgrlv.roombook_api.room.Room;
 import kz.pgrlv.roombook_api.room.RoomRepository;
 import kz.pgrlv.roombook_api.room.RoomStatus;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.OffsetDateTime;
 
@@ -19,9 +19,9 @@ public class BookingService {
     private final BookingMapper bookingMapper;
     private final RoomRepository roomRepository;
 
-    public BookingDto reserveRoom(BookingDto bookingDto) {
-        OffsetDateTime start = bookingDto.getStartsAt();
-        OffsetDateTime end = bookingDto.getEndsAt();
+    public BookingResponseDto reserveRoom(BookingRequestDto bookingRequestDto) {
+        OffsetDateTime start = bookingRequestDto.getStartsAt();
+        OffsetDateTime end = bookingRequestDto.getEndsAt();
 
         if (!end.isAfter(start)){
             throw new IllegalArgumentException("End time must be after start time");
@@ -31,7 +31,7 @@ public class BookingService {
         }
 
         if (bookingRepository.existsOverlappingBooking(
-                bookingDto.getRoomId(),
+                bookingRequestDto.getRoomId(),
                 start,
                 end,
                 BookingStatus.ACTIVE
@@ -39,17 +39,17 @@ public class BookingService {
             throw new IllegalArgumentException("The room is occupied at this time.");
         }
 
-        Room room = roomRepository.findById(bookingDto.getRoomId())
-                .orElseThrow(() -> new EntityNotFoundException("Entity with " + bookingDto.getRoomId() + " id not found!"));
+        Room room = roomRepository.findById(bookingRequestDto.getRoomId())
+                .orElseThrow(() -> new EntityNotFoundException("Entity with " + bookingRequestDto.getRoomId() + " id not found!"));
 
         if (room.getStatus().equals(RoomStatus.UNAVAILABLE)){
             throw new IllegalArgumentException("Room is unavailable");
         }
-        if (room.getCapacity() < bookingDto.getParticipantCount()){
+        if (room.getCapacity() < bookingRequestDto.getParticipantCount()){
             throw new IllegalArgumentException("There isn't enough space in the room");
         }
 
-        Booking newBooking = bookingMapper.toEntity(bookingDto, room);
+        Booking newBooking = bookingMapper.toEntity(bookingRequestDto, room);
         return bookingMapper.toDto(bookingRepository.save(newBooking));
     }
 }

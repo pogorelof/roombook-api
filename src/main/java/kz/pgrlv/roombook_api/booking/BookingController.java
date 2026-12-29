@@ -1,6 +1,8 @@
 package kz.pgrlv.roombook_api.booking;
 
-import kz.pgrlv.roombook_api.booking.dto.BookingDto;
+import jakarta.validation.Valid;
+import kz.pgrlv.roombook_api.booking.dto.BookingRequestDto;
+import kz.pgrlv.roombook_api.booking.dto.BookingResponseDto;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -15,7 +17,7 @@ public class BookingController {
     private final BookingService bookingService;
 
     @PostMapping
-    BookingDto reserveRoom(@RequestBody BookingDto bookingDto){
-        return bookingService.reserveRoom(bookingDto);
+    BookingResponseDto reserveRoom(@Valid @RequestBody BookingRequestDto bookingResponseDto){
+        return bookingService.reserveRoom(bookingResponseDto);
     }
 }
