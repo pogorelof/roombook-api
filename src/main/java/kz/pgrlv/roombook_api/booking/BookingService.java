@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import kz.pgrlv.roombook_api.booking.dto.BookingRequestDto;
 import kz.pgrlv.roombook_api.booking.dto.BookingResponseDto;
 import kz.pgrlv.roombook_api.booking.exceptions.BookingConflictException;
+import kz.pgrlv.roombook_api.booking.exceptions.BookingNotFoundException;
 import kz.pgrlv.roombook_api.booking.exceptions.InvalidBookingException;
 import kz.pgrlv.roombook_api.room.Room;
 import kz.pgrlv.roombook_api.room.RoomRepository;
@@ -54,5 +55,14 @@ public class BookingService {
 
         Booking newBooking = bookingMapper.toEntity(bookingRequestDto, room);
         return bookingMapper.toDto(bookingRepository.save(newBooking));
+    }
+
+    public BookingResponseDto getById(Integer id) {
+        return bookingRepository.findById(id)
+                .map(bookingMapper::toDto).orElseThrow(
+                        () -> new BookingNotFoundException(
+                                "Booking with id=" + id + " not found"
+                        )
+                );
     }
 }

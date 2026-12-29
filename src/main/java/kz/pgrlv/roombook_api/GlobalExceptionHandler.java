@@ -1,6 +1,7 @@
 package kz.pgrlv.roombook_api;
 
 import kz.pgrlv.roombook_api.booking.exceptions.BookingConflictException;
+import kz.pgrlv.roombook_api.booking.exceptions.BookingNotFoundException;
 import kz.pgrlv.roombook_api.booking.exceptions.InvalidBookingException;
 import kz.pgrlv.roombook_api.room.exceptions.RoomNotFoundException;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +16,9 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(500).body(e.getMessage());
     }
 
-    @ExceptionHandler(RoomNotFoundException.class)
+    @ExceptionHandler(exception = {
+            RoomNotFoundException.class,
+            BookingNotFoundException.class})
     public ResponseEntity<String> handleNotFound(Exception e){
         return ResponseEntity.status(404).body(e.getMessage());
     }
