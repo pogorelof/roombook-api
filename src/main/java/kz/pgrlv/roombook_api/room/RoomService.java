@@ -2,6 +2,7 @@ package kz.pgrlv.roombook_api.room;
 
 import jakarta.persistence.EntityNotFoundException;
 import kz.pgrlv.roombook_api.room.dto.RoomDto;
+import kz.pgrlv.roombook_api.room.exceptions.RoomNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -30,7 +31,7 @@ public class RoomService {
                 .stream()
                 .map(roomMapper::toDto)
                 .findFirst()
-                .orElseThrow(() -> new EntityNotFoundException("Entity with " + id + " id not found!"));
+                .orElseThrow(() -> new RoomNotFoundException("Entity with " + id + " id not found!"));
     }
 
     public void deleteRoomById(Integer id) {
@@ -38,7 +39,7 @@ public class RoomService {
     }
 
     public RoomDto updateRoom(Integer id, RoomDto updatedRoom) {
-        Room room = roomRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Entity with " + id + " id not found!"));
+        Room room = roomRepository.findById(id).orElseThrow(() -> new RoomNotFoundException("Entity with " + id + " id not found!"));
         room.setName(updatedRoom.getName());
         room.setCapacity(updatedRoom.getCapacity());
         room.setStatus(updatedRoom.getStatus());

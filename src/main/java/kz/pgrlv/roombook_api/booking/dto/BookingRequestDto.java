@@ -25,7 +25,6 @@ public class BookingRequestDto {
     @NotNull
     @Positive
     private Integer participantCount;
-    @NotNull
     private BookingStatus status;
     @NotNull
     private Integer roomId;
